@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ElectroLab Pro — Advanced Electrical Testing Laboratory</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --navy-light: #1a3355;
+      --gold: #c9a84c;
+      --gold-light: #e8c96e;
+      --gold-pale: #f5e6c0;
+      --white: #ffffff;
+      --off-white: #f8f6f1;
+      --gray: #8899aa;
+      --light-gray: #e8edf5;
+      --text-dark: #0d1f33;
+      --text-mid: #4a6080;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(201, 168, 76, 0.3);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span:last-child {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-home {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid rgba(201, 168, 76, 0.4);
+    }
+
+    .btn-home:hover {
+      background: rgba(201, 168, 76, 0.1);
+      border-color: var(--gold);
+    }
+
+    .btn-signin {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-signin:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.5);
+    }
+
+    /* ─── HERO CAROUSEL (HIGH-END PROFESSIONAL IMAGES ADDED) ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* High-end professional images for hero slides */
+    .slide:nth-child(1) .slide-bg {
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.7), rgba(10, 22, 40, 0.85)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    .slide:nth-child(2) .slide-bg {
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.6), rgba(10, 22, 40, 0.85)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide:nth-child(3) .slide-bg {
+      background: linear-gradient(135deg, rgba(10, 22, 40, 0.65), rgba(10, 22, 40, 0.85)), url('https://images.unsplash.com/photo-1581092160562-40aa08e7882a?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center 40%;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10, 22, 40, 0.6) 50%, rgba(10, 22, 40, 0.3) 100%);
+    }
+
+    .slide-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: linear-gradient(rgba(201, 168, 76, 1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 168, 76, 1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 8%;
+      max-width: 700px;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      padding: 6px 16px;
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .slide-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .slide-title span {
+      color: var(--gold);
+    }
+
+    .slide-desc {
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .slide-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta-primary {
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4);
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(201, 168, 76, 0.5);
+    }
+
+    .cta-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .slide-stats {
+      position: absolute;
+      bottom: 60px;
+      left: 8%;
+      z-index: 2;
+      display: flex;
+      gap: 48px;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: var(--gold);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 10;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(201, 168, 76, 0.3);
+      border-color: var(--gold);
+    }
+
+    .arrow-prev {
+      left: 24px;
+    }
+
+    .arrow-next {
+      right: 24px;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .about-section {
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .about-img-placeholder {
+      width: 100%;
+      height: 440px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .circuit-decoration {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 25% 25%, rgba(201, 168, 76, 0.08) 0%, transparent 50%), radial-gradient(circle at 75% 75%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+    }
+
+    .circuit-icon {
+      font-size: 72px;
+      color: var(--gold);
+      opacity: 0.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .circuit-caption {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 40px rgba(201, 168, 76, 0.4);
+    }
+
+    .about-badge span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .about-badge span:last-child {
+      font-size: 11px;
+      color: var(--navy-light);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .feature-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .feature-chip i {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* ENGINEERS SECTION */
+    .engineers-section {
+      background: var(--navy);
+    }
+
+    .engineers-section .section-title {
+      color: var(--white);
+    }
+
+    .engineers-section .section-sub {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .engineers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .engineer-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.35s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .engineer-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .engineer-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      object-fit: cover;
+      display: block;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: var(--navy-light);
+    }
+
+    .engineer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .engineer-title {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .engineer-spec {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .engineer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .eng-tag {
+      padding: 4px 12px;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    /* TEAM CAROUSEL */
+    .team-section {
+      background: var(--off-white);
+      overflow: hidden;
+    }
+
+    .team-carousel-wrap {
+      position: relative;
+      margin-top: 60px;
+      overflow: hidden;
+    }
+
+    .team-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .team-card {
+      min-width: 260px;
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid var(--gold);
+      background: #e9ecef;
+    }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .team-dept {
+      font-size: 12px;
+      color: var(--text-mid);
+      background: var(--light-gray);
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .team-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .team-nav button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-nav .t-prev {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--light-gray);
+    }
+
+    .team-nav .t-prev:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .team-nav .t-next {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+    }
+
+    .team-nav .t-next:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* REVIEWS SECTION WITH REAL CLIENT IMAGES */
+    .reviews-section {
+      background: var(--white);
+    }
+
+    .reviews-carousel-wrap {
+      position: relative;
+      margin-top: 60px;
+      overflow: hidden;
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .review-card {
+      min-width: calc(33.33% - 16px);
+      background: var(--off-white);
+      border: 1px solid var(--light-gray);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+    }
+
+    .review-quote {
+      font-size: 48px;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 0.8;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .reviewer-image {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: var(--navy-light);
+    }
+
+    .reviewer-info {
+      flex: 1;
+    }
+
+    .reviewer-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .reviewer-org {
+      font-size: 12px;
+      color: var(--text-mid);
+      margin-top: 2px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .reviews-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .reviews-nav button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .r-prev {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--light-gray);
+    }
+
+    .r-prev:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .r-next {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+    }
+
+    .r-next:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* SERVICES */
+    .services-section {
+      background: var(--navy);
+    }
+
+    .services-section .section-title {
+      color: var(--white);
+    }
+
+    .services-section .section-sub {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(201, 168, 76, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(201, 168, 76, 0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #060e1a;
+      padding: 60px 8% 30px;
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 14px;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: rgba(201, 168, 76, 0.2);
+      color: var(--gold);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-content>* {
+      animation: fadeInUp 0.7s ease both;
+    }
+
+    @media (max-width: 900px) {
+
+      .about-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card {
+        min-width: calc(80%);
+      }
+
+      .slide-stats {
+        gap: 24px;
+      }
+
+      section {
+        padding: 70px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav><a href="index.html" class="logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text"><span>ElectroLab Pro</span><span>Precision Testing Systems</span></div>
+    </a>
+    <div class="nav-links"><a href="index.html" class="nav-btn btn-home"><i class="fas fa-home"
+          style="margin-right:6px;"></i>Home</a><a href="signin.html" class="nav-btn btn-signin"><i
+          class="fas fa-sign-in-alt" style="margin-right:6px;"></i>Sign In</a></div>
+  </nav>
+
+  <!-- Hero Carousel with High-End Professional Images -->
+  <section class="hero" style="padding:0; margin-top:72px;">
+    <div class="carousel-track" id="heroTrack">
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-grid"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-badge"><i class="fas fa-bolt"></i>Advanced Testing Facility</div>
+          <h1 class="slide-title">Precision <span>Electrical</span> Testing for Industry</h1>
+          <p class="slide-desc">ISO-certified laboratory delivering cutting-edge voltage, resistance, and load testing
+            with real-time digital record management.</p>
+          <div class="slide-cta"><a href="signin.html" class="cta-primary"><i class="fas fa-play-circle"></i>Start
+              Testing</a><a href="#about" class="cta-secondary"><i class="fas fa-info-circle"></i>Learn More</a></div>
+        </div>
+        <div class="slide-stats">
+          <div class="stat-item">
+            <div class="stat-num">12K+</div>
+            <div class="stat-label">Tests Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98.6%</div>
+            <div class="stat-label">Pass Rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Lab Access</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-grid"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-badge"><i class="fas fa-database"></i>Digital Record System</div>
+          <h1 class="slide-title">Automated <span>Quality</span> Control Platform</h1>
+          <p class="slide-desc">Eliminate manual paperwork with our intelligent product tracking system. Every test
+            result instantly recorded.</p>
+          <div class="slide-cta"><a href="signin.html" class="cta-primary"><i class="fas fa-chart-bar"></i>View
+              Dashboard</a><a href="#services" class="cta-secondary"><i class="fas fa-cogs"></i>Our Services</a></div>
+        </div>
+        <div class="slide-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Products Tracked</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Test Categories</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5yr</div>
+            <div class="stat-label">Data Retention</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg"></div>
+        <div class="slide-grid"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-badge"><i class="fas fa-certificate"></i>ISO 17025 Certified</div>
+          <h1 class="slide-title">Meet Pakistan's <span>Elite</span> Engineering Team</h1>
+          <p class="slide-desc">Our team of 20+ certified electrical engineers brings decades of combined expertise in
+            power systems.</p>
+          <div class="slide-cta"><a href="#engineers" class="cta-primary"><i class="fas fa-users"></i>Meet the
+              Team</a><a href="#reviews" class="cta-secondary"><i class="fas fa-star"></i>Client Reviews</a></div>
+        </div>
+        
+        <div class="slide-stats">
+          <div class="stat-item">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Engineers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">15yr</div>
+            <div class="stat-label">Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">ISO</div>
+            <div class="stat-label">17025 Certified</div>
+          </div>
+        </div>
+      </div>
+    </div><button class="carousel-arrow arrow-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button><button
+      class="carousel-arrow arrow-next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots"><button class="dot active" onclick="goToSlide(0)"></button><button class="dot"
+        onclick="goToSlide(1)"></button><button class="dot" onclick="goToSlide(2)"></button></div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="section-label">About ElectroLab Pro</div>
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-placeholder">
+          <div class="circuit-decoration"></div><i class="fas fa-microchip circuit-icon"></i><span
+            class="circuit-caption">Advanced Test Equipment</span>
+        </div>
+        <div class="about-badge"><span>15+</span><span>Years of Excellence</span></div>
+      </div>
+      <div>
+        <div class="section-label">Our Mission</div>
+        <h2 class="section-title">Pakistan's Premier Electrical Testing Laboratory</h2>
+        <p class="section-sub">ElectroLab Pro operates at the intersection of precision engineering and digital
+          innovation.</p>
+        <div class="about-features">
+          <div class="feature-chip"><i class="fas fa-bolt"></i>Voltage Testing</div>
+          <div class="feature-chip"><i class="fas fa-wave-square"></i>Resistance Analysis</div>
+          <div class="feature-chip"><i class="fas fa-tachometer-alt"></i>Load Testing</div>
+          <div class="feature-chip"><i class="fas fa-shield-alt"></i>Safety Compliance</div>
+          <div class="feature-chip"><i class="fas fa-database"></i>Digital Records</div>
+          <div class="feature-chip"><i class="fas fa-certificate"></i>ISO Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineers with Professional Images -->
+  <section class="engineers-section" id="engineers">
+    <div class="section-label">Our Experts</div>
+    <h2 class="section-title" style="color:var(--white);">Meet Our Lead Engineers</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">Certified professionals with decades of hands-on
+      experience.</p>
+    <div class="engineers-grid">
+      <div class="engineer-card"><img class="engineer-avatar" src="https://randomuser.me/api/portraits/men/32.jpg"
+          alt="Ahmed Khan">
+        <div class="engineer-name">Engr. Ahmed Khan</div>
+        <div class="engineer-title">Chief Testing Engineer</div>
+        <div class="engineer-spec">15 years expertise in high-voltage systems and industrial power quality.</div>
+        <div class="engineer-tags"><span class="eng-tag">HV Testing</span><span class="eng-tag">Power Systems</span>
+        </div>
+      </div>
+      <div class="engineer-card"><img class="engineer-avatar" src="https://randomuser.me/api/portraits/women/68.jpg"
+          alt="Sara Raza">
+        <div class="engineer-name">Engr. Sara Raza</div>
+        <div class="engineer-title">Quality Assurance Lead</div>
+        <div class="engineer-spec">ISO 17025 auditor specializing in measurement traceability.</div>
+        <div class="engineer-tags"><span class="eng-tag">ISO 17025</span><span class="eng-tag">Calibration</span></div>
+      </div>
+      <div class="engineer-card"><img class="engineer-avatar" src="https://randomuser.me/api/portraits/men/45.jpg"
+          alt="Usman Farooq">
+        <div class="engineer-name">Engr. Usman Farooq</div>
+        <div class="engineer-title">Electronics Specialist</div>
+        <div class="engineer-spec">Embedded systems and PCB testing expert.</div>
+        <div class="engineer-tags"><span class="eng-tag">PCB Testing</span><span class="eng-tag">Embedded</span></div>
+      </div>
+      <div class="engineer-card"><img class="engineer-avatar" src="https://randomuser.me/api/portraits/women/90.jpg"
+          alt="Nadia Baig">
+        <div class="engineer-name">Engr. Nadia Baig</div>
+        <div class="engineer-title">Automation Lead</div>
+        <div class="engineer-spec">Industrial automation and SCADA systems specialist.</div>
+        <div class="engineer-tags"><span class="eng-tag">SCADA</span><span class="eng-tag">Automation</span></div>
+      </div>
+      <div class="engineer-card"><img class="engineer-avatar" src="https://randomuser.me/api/portraits/men/52.jpg"
+          alt="Zain Hussain">
+        <div class="engineer-name">Engr. Zain Hussain</div>
+        <div class="engineer-title">Measurement Engineer</div>
+        <div class="engineer-spec">Precision measurement instruments and calibration expert.</div>
+        <div class="engineer-tags"><span class="eng-tag">Calibration</span><span class="eng-tag">Precision</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section" id="services">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title" style="color:var(--white);">Laboratory Testing Services</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">Comprehensive electrical testing solutions.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <div class="service-name">Voltage Testing</div>
+        <div class="service-desc">High-voltage endurance and dielectric strength testing.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-wave-square"></i></div>
+        <div class="service-name">Resistance Testing</div>
+        <div class="service-desc">Precision 4-wire Kelvin method measurements.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="service-name">Load Testing</div>
+        <div class="service-desc">Dynamic load simulation under operational conditions.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="service-name">Safety Compliance</div>
+        <div class="service-desc">IEC, PSQCA, and international standards testing.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-microchip"></i></div>
+        <div class="service-name">PCB & Electronics</div>
+        <div class="service-desc">Functional testing of electronic assemblies.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="service-name">Reports & Analytics</div>
+        <div class="service-desc">Automated reporting with trend analysis.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Carousel with Images -->
+  <section class="team-section" id="team">
+    <div class="section-label">Full Team</div>
+    <h2 class="section-title">Our Complete Lab Staff</h2>
+    <p class="section-sub">Dedicated team committed to testing excellence.</p>
+    <div class="team-carousel-wrap">
+      <div class="team-track" id="teamTrack">
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="Ahmed Khan">
+          <div class="team-name">Ahmed Khan</div>
+          <div class="team-role">Chief Engineer</div>
+          <div class="team-dept">HV Division</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/women/68.jpg"
+            alt="Sara Raza">
+          <div class="team-name">Sara Raza</div>
+          <div class="team-role">QA Lead</div>
+          <div class="team-dept">Quality Control</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/men/45.jpg"
+            alt="Usman Farooq">
+          <div class="team-name">Usman Farooq</div>
+          <div class="team-role">Electronics Specialist</div>
+          <div class="team-dept">PCB Testing</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/women/90.jpg"
+            alt="Nadia Baig">
+          <div class="team-name">Nadia Baig</div>
+          <div class="team-role">Automation Lead</div>
+          <div class="team-dept">SCADA Systems</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/men/52.jpg"
+            alt="Zain Hussain">
+          <div class="team-name">Zain Hussain</div>
+          <div class="team-role">Measurement Engr.</div>
+          <div class="team-dept">Calibration</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/women/44.jpg"
+            alt="Maria Aziz">
+          <div class="team-name">Maria Aziz</div>
+          <div class="team-role">Compliance Officer</div>
+          <div class="team-dept">Safety Division</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/men/21.jpg"
+            alt="Hassan Mirza">
+          <div class="team-name">Hassan Mirza</div>
+          <div class="team-role">Lab Technician</div>
+          <div class="team-dept">Testing Ops</div>
+        </div>
+        <div class="team-card"><img class="team-avatar" src="https://randomuser.me/api/portraits/women/33.jpg"
+            alt="Fatima Noor">
+          <div class="team-name">Fatima Noor</div>
+          <div class="team-role">Data Analyst</div>
+          <div class="team-dept">Reports & Analytics</div>
+        </div>
+      </div>
+    </div>
+    <div class="team-nav"><button class="t-prev" id="teamPrev"><i class="fas fa-arrow-left"></i></button><button
+        class="t-next" id="teamNext"><i class="fas fa-arrow-right"></i></button></div>
+  </section>
+
+  <!-- Reviews Section with Client Images (Professional Realistic Photos) -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-label">Client Testimonials</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub">Trusted by industry leaders across Pakistan and beyond.</p>
+    <div class="reviews-carousel-wrap">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">ElectroLab Pro transformed our quality control. The automated testing records have cut
+            documentation time by 70%. Absolutely world-class facility.</p>
+          <div class="reviewer"><img class="reviewer-image" src="https://randomuser.me/api/portraits/men/41.jpg"
+              alt="Khurram Akhtar">
+            <div class="reviewer-info">
+              <div class="reviewer-name">Khurram Akhtar</div>
+              <div class="reviewer-org">Director, Atlas Engineering</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">The lab's pass/fail tracking system is exceptional. We can trace every product's
+            testing history with one click. Engineers here are top-tier.</p>
+          <div class="reviewer"><img class="reviewer-image" src="https://randomuser.me/api/portraits/women/65.jpg"
+              alt="Rubina Sheikh">
+            <div class="reviewer-info">
+              <div class="reviewer-name">Rubina Sheikh</div>
+              <div class="reviewer-org">QC Manager, Pak Cables Ltd</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">Outstanding precision in voltage and load testing. Digital reporting integrates
+            seamlessly with our ERP. Fast turnaround, accurate results.</p>
+          <div class="reviewer"><img class="reviewer-image" src="https://randomuser.me/api/portraits/men/55.jpg"
+              alt="Tariq Imran">
+            <div class="reviewer-info">
+              <div class="reviewer-name">Tariq Imran</div>
+              <div class="reviewer-org">Operations Head, Power Tech</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">We've used ElectroLab for three years. Their consistency is remarkable. ISO-certified
+            processes and expert staff keep everything perfect.</p>
+          <div class="reviewer"><img class="reviewer-image" src="https://randomuser.me/api/portraits/women/28.jpg"
+              alt="Asma Haider">
+            <div class="reviewer-info">
+              <div class="reviewer-name">Asma Haider</div>
+              <div class="reviewer-org">Plant Manager, Siemens Pakistan</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <p class="review-text">The search functionality alone saves us hours. Finding any test record by product ID is
+            instant. Admin dashboard gives exactly what we need.</p>
+          <div class="reviewer"><img class="reviewer-image" src="https://randomuser.me/api/portraits/men/62.jpg"
+              alt="Bilal Karimi">
+            <div class="reviewer-info">
+              <div class="reviewer-name">Bilal Karimi</div>
+              <div class="reviewer-org">Technical Director, KE Solutions</div>
+              <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-nav"><button class="r-prev" id="revPrev"><i class="fas fa-arrow-left"></i></button><button
+        class="r-next" id="revNext"><i class="fas fa-arrow-right"></i></button></div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-text">ElectroLab Pro</div>
+        <div class="footer-brand-sub">Pakistan's leading ISO-certified electrical testing laboratory. Precision testing
+          since 2009.</div>
+        <div class="social-links"><a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a><a href="#"
+            class="social-link"><i class="fab fa-twitter"></i></a><a href="#" class="social-link"><i
+              class="fas fa-envelope"></i></a><a href="#" class="social-link"><i class="fas fa-phone"></i></a></div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Voltage Testing</a></li>
+          <li><a href="#">Resistance Testing</a></li>
+          <li><a href="#">Load Testing</a></li>
+          <li><a href="#">Safety Compliance</a></li>
+          <li><a href="#">PCB Testing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="signin.html">Staff Login</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">📍 SITE Area, Karachi</a></li>
+          <li><a href="#">📞 +92 21 3456 7890</a></li>
+          <li><a href="#">✉️ info@electrolabpro.pk</a></li>
+          <li><a href="#">🕐 Mon–Sat: 8am–8pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2025 ElectroLab Pro. All rights reserved.</div>
+      <div class="footer-copy">ISO 17025:2017 Accredited Laboratory</div>
+    </div>
+  </footer>
+
+  <script>
+    function goToSlide(n) { current = n; track.style.transform = `translateX(-${current * 100}%)`; dots.forEach((d, i) => d.classList.toggle('active', i === current)); }
+    let current = 0, total = 3;
+    const track = document.getElementById('heroTrack'), dots = document.querySelectorAll('.dot');
+    window.goToSlide = goToSlide;
+    document.getElementById('heroPrev').onclick = () => goToSlide((current - 1 + total) % total);
+    document.getElementById('heroNext').onclick = () => goToSlide((current + 1) % total);
+    setInterval(() => goToSlide((current + 1) % total), 5500);
+
+    let teamIdx = 0, revIdx = 0;
+    const teamTrackEl = document.getElementById('teamTrack'), teamCards = teamTrackEl.querySelectorAll('.team-card');
+    const revTrackEl = document.getElementById('reviewsTrack'), revCards = revTrackEl.querySelectorAll('.review-card');
+    function scrollTeam(dir) { let vis = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3, max = teamCards.length - vis; teamIdx = Math.max(0, Math.min(teamIdx + dir, max)); teamTrackEl.style.transform = `translateX(-${teamIdx * (teamCards[0].offsetWidth + 24)}px)`; }
+    function scrollRev(dir) { let vis = window.innerWidth < 700 ? 1 : 2, max = revCards.length - vis; revIdx = Math.max(0, Math.min(revIdx + dir, max)); revTrackEl.style.transform = `translateX(-${revIdx * (revCards[0].offsetWidth + 24)}px)`; }
+    document.getElementById('teamPrev').onclick = () => scrollTeam(-1); document.getElementById('teamNext').onclick = () => scrollTeam(1);
+    document.getElementById('revPrev').onclick = () => scrollRev(-1); document.getElementById('revNext').onclick = () => scrollRev(1);
+    window.addEventListener('resize', () => { scrollTeam(0); scrollRev(0); });
+    window.addEventListener('scroll', () => document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none');
+  </script>
+</body>
+
+</html>

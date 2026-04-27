@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Portal — ElectroLab Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0a1628; --navy-light: #1a3355;
+    --gold: #c9a84c; --gold-light: #e8c96e;
+    --white: #ffffff; --off-white: #f8f6f1;
+    --light-gray: #e8edf5;
+    --text-dark: #0d1f33; --text-mid: #4a6080;
+    --sidebar-w: 260px;
+    --teal: #0d9488;
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: #f0f4fa; color: var(--text-dark); display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w); background: var(--navy);
+    position: fixed; top: 0; left: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 22px 20px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg,var(--gold),var(--gold-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--navy); font-weight: 700; }
+
+  .logo-txt span:first-child { display: block; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--white); }
+  .logo-txt span:last-child { display: block; font-size: 10px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .user-info-card {
+    margin: 16px;
+    background: rgba(13,148,136,0.12);
+    border: 1px solid rgba(13,148,136,0.25);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .user-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#0d9488,#0f766e); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; flex-shrink: 0; }
+  .user-meta span:first-child { display: block; font-size: 14px; font-weight: 500; color: var(--white); }
+  .user-meta span:last-child { display: block; font-size: 11px; color: rgba(13,148,136,0.8); margin-top: 2px; }
+
+  .sidebar-nav { flex: 1; padding: 16px 12px; }
+
+  .nav-section { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.2); letter-spacing: 2px; text-transform: uppercase; padding: 0 8px; margin: 18px 0 8px; }
+
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; cursor: pointer; color: rgba(255,255,255,0.5); font-size: 14px; transition: all 0.2s; text-decoration: none; margin-bottom: 2px; }
+  .nav-item i { width: 18px; text-align: center; font-size: 15px; }
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+  .nav-item.active { background: rgba(13,148,136,0.15); color: #5eead4; border: 1px solid rgba(13,148,136,0.25); }
+
+  .readonly-tag { margin-left: auto; font-size: 10px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.3); padding: 2px 8px; border-radius: 4px; letter-spacing: 0.5px; }
+
+  .sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .logout-btn { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; color: rgba(255,100,100,0.6); font-size: 14px; cursor: pointer; transition: all 0.2s; background: none; border: none; font-family: 'DM Sans', sans-serif; width: 100%; }
+  .logout-btn:hover { background: rgba(255,80,80,0.08); color: #ff6b6b; }
+
+  /* MAIN */
+  .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
+  .topbar { background: var(--white); padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--light-gray); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+
+  .topbar-left h1 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+  .topbar-left p { font-size: 13px; color: var(--text-mid); }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+  .chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: var(--off-white); border: 1px solid var(--light-gray); font-size: 13px; color: var(--text-mid); }
+
+  .tb-btn { width: 40px; height: 40px; border-radius: 10px; background: var(--off-white); border: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: center; color: var(--text-mid); cursor: pointer; font-size: 15px; }
+
+  .content { padding: 32px; flex: 1; }
+
+  /* WELCOME CARD */
+  .welcome-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #0d2a1f 100%);
+    border-radius: 20px; padding: 36px 40px;
+    margin-bottom: 28px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .wc-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px), linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px); background-size: 40px 40px; }
+
+  .wc-left { position: relative; z-index: 1; }
+
+  .wc-greeting { font-size: 13px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+
+  .wc-name { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+
+  .wc-sub { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 440px; }
+
+  .wc-right { position: relative; z-index: 1; text-align: right; }
+
+  .wc-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 28px; }
+
+  .wc-stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
+
+  .wc-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 28px; }
+
+  .stat-card { background: var(--white); border-radius: 16px; padding: 22px; border: 1px solid var(--light-gray); box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+
+  .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 14px; }
+  .stat-label { font-size: 12px; color: var(--text-mid); margin-bottom: 5px; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; line-height: 1; }
+
+  /* READONLY BADGE */
+  .readonly-notice {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 13px; color: #2563eb; margin-bottom: 24px;
+  }
+
+  /* CARDS */
+  .card { background: var(--white); border-radius: 16px; border: 1px solid var(--light-gray); box-shadow: 0 2px 8px rgba(0,0,0,0.04); overflow: hidden; }
+  .card-header { padding: 20px 24px; border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: space-between; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+  .card-sub { font-size: 13px; color: var(--text-mid); margin-top: 2px; }
+
+  .btn { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--light-gray); background: var(--white); color: var(--text-mid); transition: all 0.2s; font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-teal { background: var(--teal); color: var(--white); border: none; }
+  .btn-teal:hover { background: #0f766e; color: var(--white); }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { padding: 12px 20px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-mid); letter-spacing: 0.8px; text-transform: uppercase; background: #fafbfd; border-bottom: 1px solid var(--light-gray); }
+  .data-table td { padding: 14px 20px; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #f8faff; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-pass { background: rgba(34,197,94,0.1); color: #16a34a; }
+  .badge-fail { background: rgba(239,68,68,0.1); color: #dc2626; }
+  .badge-pass::before { content:''; width:6px; height:6px; border-radius:50%; background:#22c55e; }
+  .badge-fail::before { content:''; width:6px; height:6px; border-radius:50%; background:#ef4444; }
+
+  .id-code { font-size: 12px; background: var(--light-gray); padding: 3px 8px; border-radius: 6px; color: var(--text-mid); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+
+  /* SEARCH */
+  .search-section { background: var(--white); border-radius: 16px; border: 1px solid var(--light-gray); padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .search-row { display: flex; gap: 12px; }
+  .search-wrap { position: relative; flex: 1; }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-mid); font-size: 14px; }
+  .search-input { width: 100%; padding: 12px 16px 12px 44px; border: 1.5px solid var(--light-gray); border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text-dark); outline: none; transition: all 0.25s; background: var(--off-white); }
+  .search-input:focus { border-color: var(--teal); background: var(--white); }
+  .search-select { padding: 12px 16px; border: 1.5px solid var(--light-gray); border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--off-white); outline: none; min-width: 160px; }
+  .search-btn { padding: 12px 24px; background: var(--teal); color: var(--white); border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 8px; }
+
+  /* REPORT CARD */
+  .report-card { background: var(--off-white); border: 1px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; margin: 0 20px 14px; transition: all 0.25s; cursor: pointer; }
+  .report-card:hover { background: var(--light-gray); transform: translateX(4px); }
+  .report-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .report-name { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+  .report-meta { font-size: 12px; color: var(--text-mid); margin-top: 3px; }
+  .report-dl { margin-left: auto; color: var(--text-mid); font-size: 14px; }
+  .report-card:hover .report-dl { color: var(--teal); }
+
+  .table-footer { padding: 14px 20px; border-top: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: space-between; }
+  .table-footer span { font-size: 13px; color: var(--text-mid); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-txt">
+      <span>ElectroLab Pro</span>
+      <span>Client Portal</span>
+    </div>
+  </div>
+
+  <div class="user-info-card">
+    <div class="user-ava">KA</div>
+    <div class="user-meta">
+      <span>Khurram Akhtar</span>
+      <span>Atlas Engineering Ltd</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">My Portal</div>
+    <a class="nav-item active" href="#"><i class="fas fa-th-large"></i> Dashboard</a>
+    <a class="nav-item" href="#"><i class="fas fa-box"></i> My Products <span class="readonly-tag">read only</span></a>
+    <a class="nav-item" href="#"><i class="fas fa-list-alt"></i> Test Records <span class="readonly-tag">read only</span></a>
+    <a class="nav-item" href="#"><i class="fas fa-search"></i> Search Records</a>
+
+    <div class="nav-section">Reports</div>
+    <a class="nav-item" href="#"><i class="fas fa-file-pdf"></i> Download Reports</a>
+    <a class="nav-item" href="#"><i class="fas fa-chart-pie"></i> Analytics View</a>
+
+    <div class="nav-section">Account</div>
+    <a class="nav-item" href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+    <a class="nav-item" href="#"><i class="fas fa-bell"></i> Notifications</a>
+    <a class="nav-item" href="#"><i class="fas fa-life-ring"></i> Support</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="window.location.href='signin.html'"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Client Portal</h1>
+      <p>View your product testing records and reports</p>
+    </div>
+    <div class="topbar-right">
+      <div class="chip"><i class="fas fa-calendar-alt" style="color:var(--gold);"></i> Sat, 25 Apr 2025</div>
+      <div class="tb-btn"><i class="fas fa-bell"></i></div>
+      <div class="tb-btn"><i class="fas fa-user-circle"></i></div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- WELCOME CARD -->
+    <div class="welcome-card">
+      <div class="wc-bg"></div>
+      <div class="wc-left">
+        <div class="wc-greeting">Welcome back</div>
+        <div class="wc-name">Khurram Akhtar</div>
+        <div class="wc-sub">Here's a summary of all your products tested at ElectroLab Pro. You can view detailed records, search by product ID, and download test reports.</div>
+      </div>
+      <div class="wc-right">
+        <div class="wc-stat">
+          <div class="wc-stat-num">28</div>
+          <div class="wc-stat-label">Products Tested</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READONLY NOTICE -->
+    <div class="readonly-notice">
+      <i class="fas fa-info-circle"></i>
+      You have <strong>read-only access</strong>. You can view and download your test records but cannot add or edit data.
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(13,148,136,0.1);color:var(--teal);"><i class="fas fa-box"></i></div>
+        <div class="stat-label">My Products</div>
+        <div class="stat-number">28</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-label">Passed Tests</div>
+        <div class="stat-number">23</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-times-circle"></i></div>
+        <div class="stat-label">Failed Tests</div>
+        <div class="stat-number">5</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(201,168,76,0.12);color:var(--gold);"><i class="fas fa-file-pdf"></i></div>
+        <div class="stat-label">Reports Available</div>
+        <div class="stat-number">28</div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-section">
+      <div style="font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:14px;"><i class="fas fa-search" style="color:var(--teal);margin-right:8px;"></i>Search My Records</div>
+      <div class="search-row">
+        <div class="search-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search by Product ID, Test ID or product name...">
+        </div>
+        <select class="search-select">
+          <option>All Test Types</option>
+          <option>Voltage Test</option>
+          <option>Resistance Test</option>
+          <option>Load Test</option>
+          <option>Safety Test</option>
+        </select>
+        <select class="search-select">
+          <option>All Results</option>
+          <option>Pass</option>
+          <option>Fail</option>
+        </select>
+        <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+
+    <!-- TEST RECORDS TABLE + DOWNLOAD REPORTS -->
+    <div class="grid-2">
+
+      <!-- My Test Records -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">My Test Records</div>
+            <div class="card-sub">All testing results for your products</div>
+          </div>
+          <button class="btn btn-teal"><i class="fas fa-download"></i> Export All</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product ID</th>
+              <th>Test Type</th>
+              <th>Date</th>
+              <th>Result</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="id-code">3847291056</span></td>
+              <td>Voltage Test</td>
+              <td>25 Apr 2025</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td><button class="btn"><i class="fas fa-download"></i></button></td>
+            </tr>
+            <tr>
+              <td><span class="id-code">7261048392</span></td>
+              <td>Load Test</td>
+              <td>24 Apr 2025</td>
+              <td><span class="badge badge-fail">Fail</span></td>
+              <td><button class="btn"><i class="fas fa-download"></i></button></td>
+            </tr>
+            <tr>
+              <td><span class="id-code">5019283746</span></td>
+              <td>Resistance Test</td>
+              <td>22 Apr 2025</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td><button class="btn"><i class="fas fa-download"></i></button></td>
+            </tr>
+            <tr>
+              <td><span class="id-code">9182736450</span></td>
+              <td>Safety Test</td>
+              <td>20 Apr 2025</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td><button class="btn"><i class="fas fa-download"></i></button></td>
+            </tr>
+            <tr>
+              <td><span class="id-code">2738190465</span></td>
+              <td>Voltage Test</td>
+              <td>18 Apr 2025</td>
+              <td><span class="badge badge-pass">Pass</span></td>
+              <td><button class="btn"><i class="fas fa-download"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span>5 of 28 records shown</span>
+          <button class="btn" style="color:var(--teal);border-color:rgba(13,148,136,0.3);">View All Records</button>
+        </div>
+      </div>
+
+      <!-- Download Reports -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Download Reports</div>
+            <div class="card-sub">Official test certificates and reports</div>
+          </div>
+        </div>
+        <div style="padding-top:6px;">
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(239,68,68,0.1);color:#dc2626;"><i class="fas fa-file-pdf"></i></div>
+            <div>
+              <div class="report-name">April 2025 Test Report</div>
+              <div class="report-meta">14 tests · 12 pass · 2 fail · PDF</div>
+            </div>
+            <i class="fas fa-download report-dl"></i>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(239,68,68,0.1);color:#dc2626;"><i class="fas fa-file-pdf"></i></div>
+            <div>
+              <div class="report-name">March 2025 Test Report</div>
+              <div class="report-meta">8 tests · 7 pass · 1 fail · PDF</div>
+            </div>
+            <i class="fas fa-download report-dl"></i>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(59,130,246,0.1);color:#2563eb;"><i class="fas fa-file-excel"></i></div>
+            <div>
+              <div class="report-name">Q1 2025 Summary</div>
+              <div class="report-meta">24 tests · Complete data · Excel</div>
+            </div>
+            <i class="fas fa-download report-dl"></i>
+          </div>
+          <div class="report-card">
+            <div class="report-icon" style="background:rgba(34,197,94,0.1);color:#16a34a;"><i class="fas fa-certificate"></i></div>
+            <div>
+              <div class="report-name">Test Certificates Bundle</div>
+              <div class="report-meta">All passed products · ZIP</div>
+            </div>
+            <i class="fas fa-download report-dl"></i>
+          </div>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--light-gray);">
+          <button class="btn btn-teal" style="width:100%;justify-content:center;"><i class="fas fa-archive"></i> Download All Reports</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Support -->
+    <div style="background:var(--white);border-radius:16px;border:1px solid var(--light-gray);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:6px;">Need assistance?</div>
+        <div style="font-size:14px;color:var(--text-mid);">Contact our lab team for test re-runs, additional tests, or any queries about your records.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-shrink:0;">
+        <button class="btn"><i class="fas fa-envelope"></i> Email Lab</button>
+        <button class="btn btn-teal"><i class="fas fa-phone"></i> Call Us</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
