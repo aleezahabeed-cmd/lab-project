@@ -317,7 +317,7 @@
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
     try {
-      const res = await fetch("auth.php", {
+      const res = await fetch("includes/auth.php", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body:
@@ -356,7 +356,7 @@
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
 
   try {
-    const res = await fetch("auth.php", {
+    const res = await fetch("includes/auth.php", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body:
@@ -392,21 +392,21 @@
       name: 'Lab Staff',
       icon: '<i class="fas fa-hard-hat" style="font-size:22px;color:#6aadff;"></i>',
       iconBg: 'rgba(26,64,125,0.3)',
-      dashboard: 'staff-dashboard.html',
+      dashboard: 'staff-dashboard.php',
       allowCreate: false
     },
     admin: {
       name: 'Administrator',
       icon: '<i class="fas fa-shield-alt" style="font-size:22px;color:#c9a84c;"></i>',
       iconBg: 'rgba(201,168,76,0.15)',
-      dashboard: 'admin-dashboard.html',
+      dashboard: 'admin-dashboard.php',
       allowCreate: false
     },
     user: {
       name: 'User / Client',
       icon: '<i class="fas fa-user-tie" style="font-size:22px;color:#5dd88a;"></i>',
       iconBg: 'rgba(50,180,100,0.15)',
-      dashboard: 'user-dashboard.html',
+      dashboard: 'user-dashboard.php',
       allowCreate: true
     }
   };

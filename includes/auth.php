@@ -2,7 +2,7 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 
-require_once 'config.php';
+require_once '../config/config.php';
 session_start();
 
 header('Content-Type: application/json');
@@ -26,8 +26,7 @@ if ($action === 'login') {
     }
 
     try {
-        // ❌ status removed (NOT IN YOUR DB)
-        $stmt = $pdo->prepare("SELECT id, name, email, password, role FROM userentry WHERE email = ?");
+        $stmt = $conn->prepare("SELECT id, name, email, password, role FROM users WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
@@ -36,10 +35,13 @@ if ($action === 'login') {
             exit;
         }
 
+        // Set both standard user_* and client_* variations for compatibility
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['user_name'] = $user['name'];
         $_SESSION['user_email'] = $user['email'];
         $_SESSION['user_role'] = $user['role'];
+        $_SESSION['client_id'] = $user['id'];
+        $_SESSION['client_name'] = $user['name'];
 
         echo json_encode([
             'status' => 'success',
@@ -64,7 +66,7 @@ elseif ($action === 'register') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
-    $role = 'user';
+    $role = 'user'; // default user role
 
     if ($name === '' || $email === '' || $password === '') {
         echo json_encode(['status' => 'error', 'message' => 'All fields are required']);
@@ -87,7 +89,7 @@ elseif ($action === 'register') {
     }
 
     try {
-        $stmt = $pdo->prepare("SELECT id FROM userentry WHERE email = ?");
+        $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->execute([$email]);
 
         if ($stmt->fetch()) {
@@ -97,9 +99,8 @@ elseif ($action === 'register') {
 
         $hashed = password_hash($password, PASSWORD_DEFAULT);
 
-        // ❌ status removed
-        $stmt = $pdo->prepare("
-            INSERT INTO userentry (name, email, password, role)
+        $stmt = $conn->prepare("
+            INSERT INTO users (name, email, password, role)
             VALUES (?, ?, ?, ?)
         ");
 

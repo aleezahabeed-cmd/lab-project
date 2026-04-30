@@ -1,3 +1,36 @@
+<?php
+session_start();
+$uid = $_SESSION['user_id'] ?? null;
+$role = $_SESSION['user_role'] ?? '';
+
+if (!$uid || $role !== 'staff') {
+    header('Location: signin.php');
+    exit;
+}
+
+require_once 'config/config.php';
+
+// Stats
+$total_products = (int)$conn->query("SELECT COUNT(*) FROM products")->fetchColumn();
+$total_passed   = (int)$conn->query("SELECT COUNT(*) FROM testing_records WHERE result='Pass'")->fetchColumn();
+$total_failed   = (int)$conn->query("SELECT COUNT(*) FROM testing_records WHERE result='Fail'")->fetchColumn();
+$tests_today    = (int)$conn->query("SELECT COUNT(*) FROM testing_records WHERE test_date=CURDATE()")->fetchColumn();
+
+// Recent records
+$stmt = $conn->query(
+    "SELECT tr.test_id, tr.product_id, tt.name AS testing_type, tr.result, tr.test_date
+       FROM testing_records tr
+       LEFT JOIN testing_types tt ON tr.testing_type_id = tt.id
+      ORDER BY tr.test_date DESC, tr.id DESC
+      LIMIT 5"
+);
+$recent_records = $stmt->fetchAll();
+
+// User Details
+$uname = $_SESSION['user_name'] ?? 'Staff User';
+$parts = explode(' ', trim($uname));
+$initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : ''));
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -283,6 +316,7 @@
     cursor: pointer; border: 1px solid var(--light-gray);
     background: var(--white); color: var(--text-mid);
     transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
   }
 
   .row-action:hover { border-color: var(--navy); color: var(--navy); }
@@ -410,32 +444,26 @@
   </div>
 
   <div class="user-badge">
-    <div class="user-ava">AK</div>
+    <div class="user-ava"><?= htmlspecialchars($initials) ?></div>
     <div class="user-info">
-      <span>Ahmed Khan</span>
-      <span>Lab Staff · HV Division</span>
+      <span><?= htmlspecialchars($uname) ?></span>
+      <span>Lab Staff</span>
     </div>
   </div>
 
   <nav class="sidebar-nav">
     <div class="nav-section-label">Main</div>
-    <a class="nav-item active" href="#"><i class="fas fa-th-large"></i> Dashboard</a>
-    <a class="nav-item" href="#"><i class="fas fa-box"></i> Products <span class="badge">3</span></a>
-    <a class="nav-item" href="#"><i class="fas fa-flask"></i> Add Test Record</a>
-    <a class="nav-item" href="#"><i class="fas fa-list-alt"></i> Testing Records</a>
+    <a class="nav-item active" href="staff-dashboard.php"><i class="fas fa-th-large"></i> Dashboard</a>
+    <a class="nav-item" href="my_products.php"><i class="fas fa-box"></i> Products</a>
+    <a class="nav-item" href="add_record.php"><i class="fas fa-flask"></i> Add Test Record</a>
+    <a class="nav-item" href="test_records.php"><i class="fas fa-list-alt"></i> Testing Records</a>
 
     <div class="nav-section-label">Search</div>
-    <a class="nav-item" href="#"><i class="fas fa-search"></i> Advanced Search</a>
-    <a class="nav-item" href="#"><i class="fas fa-file-alt"></i> Test Details</a>
-
-    <div class="nav-section-label">Account</div>
-    <a class="nav-item" href="#"><i class="fas fa-user-circle"></i> My Profile</a>
-    <a class="nav-item" href="#"><i class="fas fa-bell"></i> Notifications <span class="badge">2</span></a>
-    <a class="nav-item" href="#"><i class="fas fa-cog"></i> Settings</a>
+    <a class="nav-item" href="search.php"><i class="fas fa-search"></i> Advanced Search</a>
   </nav>
 
   <div class="sidebar-footer">
-    <a href="signin.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+    <a href="logout.php" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
   </div>
 </aside>
 
@@ -446,10 +474,10 @@
   <div class="topbar">
     <div class="page-title">
       <h1>Lab Dashboard</h1>
-      <p>Welcome back, Ahmed — here's today's summary</p>
+      <p>Welcome back, <?= htmlspecialchars($parts[0] ?? $uname) ?> — here's today's summary</p>
     </div>
     <div class="topbar-right">
-      <div class="date-chip"><i class="fas fa-calendar-alt" style="margin-right:6px;color:var(--gold);"></i>Saturday, 25 Apr 2025</div>
+      <div class="date-chip"><i class="fas fa-calendar-alt" style="margin-right:6px;color:var(--gold);"></i><?= date('l, d M Y') ?></div>
       <div class="topbar-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
       <div class="topbar-btn"><i class="fas fa-user-circle"></i></div>
     </div>
@@ -462,51 +490,48 @@
       <div class="stat-card">
         <div class="stat-icon-wrap" style="background:rgba(59,130,246,0.1);color:#3b82f6;"><i class="fas fa-box"></i></div>
         <div class="stat-label">Total Products</div>
-        <div class="stat-number">247</div>
-        <div class="stat-change change-up"><i class="fas fa-arrow-up"></i> +12 this month</div>
+        <div class="stat-number"><?= $total_products ?></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon-wrap" style="background:rgba(34,197,94,0.1);color:#22c55e;"><i class="fas fa-check-circle"></i></div>
         <div class="stat-label">Tests Passed</div>
-        <div class="stat-number">198</div>
-        <div class="stat-change change-up"><i class="fas fa-arrow-up"></i> 80.2% pass rate</div>
+        <div class="stat-number"><?= $total_passed ?></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon-wrap" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-times-circle"></i></div>
         <div class="stat-label">Tests Failed</div>
-        <div class="stat-number">49</div>
-        <div class="stat-change change-down"><i class="fas fa-arrow-down"></i> 19.8% fail rate</div>
+        <div class="stat-number"><?= $total_failed ?></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon-wrap" style="background:rgba(201,168,76,0.12);color:var(--gold);"><i class="fas fa-flask"></i></div>
         <div class="stat-label">Tests Today</div>
-        <div class="stat-number">14</div>
-        <div class="stat-change change-up"><i class="fas fa-arrow-up"></i> +3 from yesterday</div>
+        <div class="stat-number"><?= $tests_today ?></div>
       </div>
     </div>
 
     <!-- SEARCH BAR -->
     <div class="search-section">
       <div style="font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:14px;"><i class="fas fa-search" style="color:var(--gold);margin-right:8px;"></i>Advanced Search</div>
-      <div class="search-row">
+      <form action="search.php" method="GET" class="search-row">
         <div class="search-wrap">
           <i class="fas fa-search search-icon"></i>
-          <input type="text" class="search-input" placeholder="Search by Product ID, Test ID, or product name...">
+          <input type="text" name="q" class="search-input" placeholder="Search by Product ID, Test ID, or product name...">
         </div>
-        <select class="search-select">
-          <option>All Test Types</option>
-          <option>Voltage Test</option>
-          <option>Resistance Test</option>
-          <option>Load Test</option>
-          <option>Safety Test</option>
+        <select name="type" class="search-select">
+          <option value="">All Test Types</option>
+          <?php
+            $types = $conn->query("SELECT name FROM testing_types ORDER BY name")->fetchAll();
+            foreach ($types as $t): ?>
+            <option value="<?= htmlspecialchars($t['name']) ?>"><?= htmlspecialchars($t['name']) ?></option>
+          <?php endforeach; ?>
         </select>
-        <select class="search-select">
-          <option>All Results</option>
-          <option>Pass</option>
-          <option>Fail</option>
+        <select name="result" class="search-select">
+          <option value="">All Results</option>
+          <option value="Pass">Pass</option>
+          <option value="Fail">Fail</option>
         </select>
-        <button class="search-btn"><i class="fas fa-search"></i> Search</button>
-      </div>
+        <button type="submit" class="search-btn"><i class="fas fa-search"></i> Search</button>
+      </form>
     </div>
 
     <!-- TWO-COL -->
@@ -519,8 +544,11 @@
             <div class="card-title">Recent Testing Records</div>
             <div class="card-sub">Latest product test results</div>
           </div>
-          <button class="card-action gold"><i class="fas fa-plus"></i> Add Record</button>
+          <a href="add_record.php" class="card-action gold" style="text-decoration:none;"><i class="fas fa-plus"></i> Add Record</a>
         </div>
+        <?php if (empty($recent_records)): ?>
+        <div style="padding:20px;text-align:center;color:var(--text-mid);">No test records found.</div>
+        <?php else: ?>
         <table class="data-table">
           <thead>
             <tr>
@@ -533,51 +561,22 @@
             </tr>
           </thead>
           <tbody>
+            <?php foreach ($recent_records as $r): ?>
             <tr>
-              <td><span class="id-code">3847291056</span></td>
-              <td><span class="id-code">482910374856</span></td>
-              <td>Voltage Test</td>
-              <td>25 Apr 2025</td>
-              <td><span class="badge-pass">Pass</span></td>
-              <td><button class="row-action">View</button></td>
+              <td><span class="id-code"><?= htmlspecialchars($r['product_id']) ?></span></td>
+              <td><span class="id-code"><?= htmlspecialchars($r['test_id']) ?></span></td>
+              <td><?= htmlspecialchars($r['testing_type']) ?></td>
+              <td><?= htmlspecialchars(date('d M Y', strtotime($r['test_date']))) ?></td>
+              <td><span class="<?= $r['result']==='Pass' ? 'badge-pass' : 'badge-fail' ?>"><?= htmlspecialchars($r['result']) ?></span></td>
+              <td><a href="test_detail.php?test_id=<?= urlencode($r['test_id']) ?>" class="row-action">View</a></td>
             </tr>
-            <tr>
-              <td><span class="id-code">7261048392</span></td>
-              <td><span class="id-code">193847261054</span></td>
-              <td>Load Test</td>
-              <td>25 Apr 2025</td>
-              <td><span class="badge-fail">Fail</span></td>
-              <td><button class="row-action">View</button></td>
-            </tr>
-            <tr>
-              <td><span class="id-code">5019283746</span></td>
-              <td><span class="id-code">762910483920</span></td>
-              <td>Resistance Test</td>
-              <td>24 Apr 2025</td>
-              <td><span class="badge-pass">Pass</span></td>
-              <td><button class="row-action">View</button></td>
-            </tr>
-            <tr>
-              <td><span class="id-code">9182736450</span></td>
-              <td><span class="id-code">019283746510</span></td>
-              <td>Safety Test</td>
-              <td>24 Apr 2025</td>
-              <td><span class="badge-pass">Pass</span></td>
-              <td><button class="row-action">View</button></td>
-            </tr>
-            <tr>
-              <td><span class="id-code">2738190465</span></td>
-              <td><span class="id-code">374819065234</span></td>
-              <td>Voltage Test</td>
-              <td>23 Apr 2025</td>
-              <td><span class="badge-fail">Fail</span></td>
-              <td><button class="row-action">View</button></td>
-            </tr>
+            <?php endforeach; ?>
           </tbody>
         </table>
+        <?php endif; ?>
         <div style="padding:14px 20px;border-top:1px solid var(--light-gray);display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:13px;color:var(--text-mid);">Showing 5 of 247 records</span>
-          <button class="card-action"><i class="fas fa-list"></i> View All Records</button>
+          <span style="font-size:13px;color:var(--text-mid);">Showing recent 5 records</span>
+          <a href="test_records.php" class="card-action" style="text-decoration:none;background:var(--off-white);color:var(--text-dark);border:1px solid var(--light-gray);"><i class="fas fa-list"></i> View All Records</a>
         </div>
       </div>
 
@@ -593,19 +592,14 @@
             </div>
           </div>
           <div class="quick-actions">
-            <a href="#" class="qa-btn">
+            <a href="actions.php?action=add_product" class="qa-btn">
               <div class="qa-icon" style="background:rgba(201,168,76,0.12);color:var(--gold);"><i class="fas fa-box-open"></i></div>
               <div class="qa-text"><span>Add New Product</span><span>Register product for testing</span></div>
               <i class="fas fa-chevron-right qa-arrow"></i>
             </a>
-            <a href="#" class="qa-btn">
+            <a href="actions.php?action=add_record" class="qa-btn">
               <div class="qa-icon" style="background:rgba(34,197,94,0.1);color:#16a34a;"><i class="fas fa-vials"></i></div>
               <div class="qa-text"><span>Add Test Record</span><span>Record testing result</span></div>
-              <i class="fas fa-chevron-right qa-arrow"></i>
-            </a>
-            <a href="#" class="qa-btn">
-              <div class="qa-icon" style="background:rgba(59,130,246,0.1);color:#2563eb;"><i class="fas fa-search"></i></div>
-              <div class="qa-text"><span>Search Records</span><span>Find product or test</span></div>
               <i class="fas fa-chevron-right qa-arrow"></i>
             </a>
           </div>
@@ -619,35 +613,36 @@
               <div class="card-sub">Fast test entry</div>
             </div>
           </div>
-          <div class="quick-add">
+          <form action="actions.php" method="POST" class="quick-add">
+            <input type="hidden" name="action" value="quick_add_record">
+            <input type="hidden" name="result" id="quickResult" value="Pass">
             <div class="form-row">
               <div class="field-group">
                 <label class="field-label">Product ID</label>
-                <input type="text" class="field-input" placeholder="10-digit ID">
+                <input type="text" name="product_id" class="field-input" placeholder="10-digit ID" required>
               </div>
               <div class="field-group">
                 <label class="field-label">Test Type</label>
-                <select class="field-select">
-                  <option>Voltage Test</option>
-                  <option>Resistance Test</option>
-                  <option>Load Test</option>
-                  <option>Safety Test</option>
+                <select name="testing_type" class="field-select" required>
+                  <?php foreach ($types as $t): ?>
+                    <option value="<?= htmlspecialchars($t['name']) ?>"><?= htmlspecialchars($t['name']) ?></option>
+                  <?php endforeach; ?>
                 </select>
               </div>
             </div>
             <div class="field-group" style="margin-bottom:12px;">
               <label class="field-label">Tested By</label>
-              <input type="text" class="field-input" placeholder="Engineer name">
+              <input type="text" name="tested_by" class="field-input" placeholder="Engineer name" value="<?= htmlspecialchars($uname) ?>" required>
             </div>
             <div class="field-group">
               <label class="field-label">Result</label>
               <div class="result-toggle">
-                <button class="result-btn pass-active" onclick="setResult(this,'pass')"><i class="fas fa-check"></i> Pass</button>
-                <button class="result-btn" onclick="setResult(this,'fail')"><i class="fas fa-times"></i> Fail</button>
+                <button type="button" class="result-btn pass-active" onclick="setResult(this,'Pass')"><i class="fas fa-check"></i> Pass</button>
+                <button type="button" class="result-btn" onclick="setResult(this,'Fail')"><i class="fas fa-times"></i> Fail</button>
               </div>
             </div>
-            <button class="submit-btn"><i class="fas fa-plus" style="margin-right:6px;"></i>Submit Record</button>
-          </div>
+            <button type="submit" class="submit-btn"><i class="fas fa-plus" style="margin-right:6px;"></i>Submit Record</button>
+          </form>
         </div>
 
       </div>
@@ -660,7 +655,8 @@
   function setResult(btn, type) {
     const btns = btn.parentNode.querySelectorAll('.result-btn');
     btns.forEach(b => { b.className = 'result-btn'; });
-    btn.classList.add(type === 'pass' ? 'pass-active' : 'fail-active');
+    btn.classList.add(type === 'Pass' ? 'pass-active' : 'fail-active');
+    document.getElementById('quickResult').value = type;
   }
 </script>
 </body>
